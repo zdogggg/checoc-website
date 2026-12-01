@@ -29,7 +29,7 @@ services:
     # Not published: only Caddy reaches the app
 
   db:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     logging: *logging
     environment:
@@ -47,7 +47,7 @@ services:
   # Once a day: database dump + uploaded photos into ./backups (kept BACKUP_KEEP_DAYS days),
   # and a copy off the server when BACKUP_REMOTE is set (rclone, see docs/deploy.md)
   backup:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     logging: *logging
     environment:
